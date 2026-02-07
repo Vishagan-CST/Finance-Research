@@ -57,7 +57,7 @@ print(f"Train: {X_train.shape}, Val: {X_val.shape}, Test: {X_test.shape}")
 # -----------------------------
 model = xgb.XGBClassifier(
     objective="binary:logistic",
-    n_estimators=2000,          # large, because early stopping will cut it
+    n_estimators=180,          # large, because early stopping will cut it
     learning_rate=0.006,        # SLOWER (reduce overfitting)
     max_depth=2,                # SIMPLER trees (reduce capacity)
     min_child_weight=8,         # MORE regularization

@@ -7,6 +7,7 @@
 .upload-card {
   padding: var(--spacing-xl);
   border-radius: var(--radius-lg);
+  transition: padding 0.3s ease;
 }
 
 .upload-title {
@@ -129,11 +130,9 @@
   gap: var(--spacing-xs);
   width: 100%;
   padding: var(--spacing-md) var(--spacing-lg);
-  background: linear-gradient(
-    135deg,
-    var(--color-accent-blue) 0%,
-    var(--color-accent-green) 100%
-  );
+  background: linear-gradient(135deg,
+      var(--color-accent-blue) 0%,
+      var(--color-accent-green) 100%);
   border: none;
   border-radius: var(--radius-md);
   color: white;
@@ -172,22 +171,51 @@
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
 }
 
 @media (max-width: 768px) {
+  .upload-section {
+    padding: 0 var(--spacing-sm);
+    margin-bottom: var(--spacing-lg);
+  }
+
   .upload-card {
     padding: var(--spacing-lg);
   }
 
   .upload-mode-toggle {
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+
+  .mode-btn {
+    padding: var(--spacing-sm) 4px;
+    font-size: 0.9rem;
   }
 
   .file-label {
-    min-height: 200px;
+    min-height: 180px;
     padding: var(--spacing-lg);
+  }
+
+  .article-textarea {
+    min-height: 150px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .upload-mode-toggle {
+    grid-template-columns: 1fr;
+  }
+
+  .analyze-btn {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: 1rem;
   }
 }

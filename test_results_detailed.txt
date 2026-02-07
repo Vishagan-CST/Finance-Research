@@ -1,0 +1,65 @@
+
+--- Topic Detection Test ---
+
+Text: Fitch downgraded the US credit rating today due to...
+Expected: Credit Ratings & Risk
+Detected: Credit Ratings & Risk
+Keywords: ['downgrade', 'fitch', 'credit rating']
+Status:   PASS
+------------------------------
+Text: The Federal Reserve is expected to hike interest r...
+Expected: Monetary Policy & Inflation
+Detected: Monetary Policy & Inflation
+Keywords: ['fomc', 'interest rate', 'federal reserve']
+Status:   PASS
+------------------------------
+Text: Wall Street investment banks are monitoring bond y...
+Expected: Banking & Financial Markets
+Detected: Banking & Financial Markets
+Keywords: ['bond yield', 'liquidity', 'investment bank', 'wall street']
+Status:   PASS
+------------------------------
+Text: The White House announced new sanctions on foreign...
+Expected: US Politics & Geopolitics
+Detected: US Politics & Geopolitics
+Keywords: ['sanctions', 'white house']
+Status:   PASS
+------------------------------
+Text: GDP growth slowed in the third quarter according t...
+Expected: Economic Data Releases
+Detected: Economic Data Releases
+Keywords: ['economic data', 'gdp']
+Status:   PASS
+------------------------------
+Text: The Nasdaq entered a bear market as stock prices c...
+Expected: Stock Market Performance
+Detected: Stock Market Performance
+Keywords: ['nasdaq', 'stock price', 'bear market']
+Status:   PASS
+------------------------------
+Text: Crude oil prices spiked after OPEC announced produ...
+Expected: Trade War & Oil
+Detected: Trade War & Oil
+Keywords: ['trade war', 'opec', 'crude oil']
+Status:   PASS
+------------------------------
+Text: Tech giant announces merger and acquisition plans ...
+Expected: Corporate & Business Activity
+Detected: Corporate & Business Activity
+Keywords: ['acquisition', 'merger', 'profit margin']
+Status:   PASS
+------------------------------
+Text: Congress debated the fiscal stimulus package and i...
+Expected: Elections & Fiscal Policy
+Detected: Elections & Fiscal Policy
+Keywords: ['budget deficit', 'fiscal stimulus', 'congress']
+Status:   PASS
+------------------------------
+Text: The S&P 500 hit a new high following positive earn...
+Expected: Index Earnings
+Detected: Index Earnings
+Keywords: ['s&p 500', 'earnings call']
+Status:   PASS
+------------------------------
+
+Summary: 10/10 Passed

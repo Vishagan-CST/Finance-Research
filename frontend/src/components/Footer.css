@@ -66,3 +66,18 @@
         height: 18px;
     }
 }
+
+@media (max-width: 480px) {
+    .footer {
+        padding: var(--spacing-lg) var(--spacing-sm);
+    }
+
+    .footer-text {
+        font-size: 0.95rem;
+    }
+
+    .footer-icons {
+        gap: var(--spacing-sm);
+        flex-wrap: wrap;
+    }
+}

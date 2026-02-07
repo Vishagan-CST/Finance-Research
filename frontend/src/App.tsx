@@ -14,7 +14,13 @@ interface PredictionResult {
     up: number;
     down: number;
   };
+  is_relevant?: boolean;
   features?: any;
+  explanation?: {
+    top_topic: string;
+    top_keywords: string[];
+    shap_values: Record<string, number>;
+  };
 }
 
 function App() {
@@ -39,7 +45,7 @@ function App() {
         onPredictionComplete={handlePredictionComplete}
       />
       <PredictionIndicator prediction={prediction} isLoading={isLoading} />
-      <ShapExplainability />
+      {/* <ShapExplainability /> */}
       <Footer />
     </div>
   );

@@ -79,11 +79,18 @@ const ArticleUpload: React.FC<ArticleUploadProps> = ({
       }
 
       const result = await response.json();
+
+      if (result.is_relevant === false) {
+        setError("This content is not related to business or financial news. Please try again with relevant articles.");
+        onPredictionComplete({ ...result, prediction: null }); // Clear previous prediction
+        return;
+      }
+
       onPredictionComplete(result);
     } catch (err: any) {
       setError(
         err.message ||
-          "Failed to connect to backend. Make sure the API server is running.",
+        "Failed to connect to backend. Make sure the API server is running.",
       );
       console.error("Analysis error:", err);
     } finally {
@@ -94,7 +101,7 @@ const ArticleUpload: React.FC<ArticleUploadProps> = ({
   return (
     <div className="upload-section animate-fade-in-up">
       <div className="upload-card glass-strong">
-        <h2 className="upload-title">Upload Financial News Article</h2>
+        <h2 className="upload-title">Validate Financial News (PDF or Text)</h2>
 
         <div className="upload-mode-toggle">
           <button

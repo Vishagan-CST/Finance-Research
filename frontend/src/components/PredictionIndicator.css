@@ -45,38 +45,30 @@
 }
 
 .bulb-green {
-  background: radial-gradient(
-    circle,
-    rgba(0, 255, 136, 0.3) 0%,
-    rgba(0, 255, 136, 0.05) 70%
-  );
+  background: radial-gradient(circle,
+      rgba(0, 255, 136, 0.3) 0%,
+      rgba(0, 255, 136, 0.05) 70%);
   border: 3px solid rgba(0, 255, 136, 0.3);
 }
 
 .bulb-green.glow-green {
-  background: radial-gradient(
-    circle,
-    rgba(0, 255, 136, 0.6) 0%,
-    rgba(0, 255, 136, 0.1) 70%
-  );
+  background: radial-gradient(circle,
+      rgba(0, 255, 136, 0.6) 0%,
+      rgba(0, 255, 136, 0.1) 70%);
   border-color: var(--color-accent-green);
 }
 
 .bulb-red {
-  background: radial-gradient(
-    circle,
-    rgba(255, 51, 102, 0.3) 0%,
-    rgba(255, 51, 102, 0.05) 70%
-  );
+  background: radial-gradient(circle,
+      rgba(255, 51, 102, 0.3) 0%,
+      rgba(255, 51, 102, 0.05) 70%);
   border: 3px solid rgba(255, 51, 102, 0.3);
 }
 
 .bulb-red.glow-red {
-  background: radial-gradient(
-    circle,
-    rgba(255, 51, 102, 0.6) 0%,
-    rgba(255, 51, 102, 0.1) 70%
-  );
+  background: radial-gradient(circle,
+      rgba(255, 51, 102, 0.6) 0%,
+      rgba(255, 51, 102, 0.1) 70%);
   border-color: var(--color-accent-red);
 }
 
@@ -195,19 +187,15 @@
 }
 
 .bar-up {
-  background: linear-gradient(
-    90deg,
-    var(--color-accent-green),
-    rgba(0, 255, 136, 0.6)
-  );
+  background: linear-gradient(90deg,
+      var(--color-accent-green),
+      rgba(0, 255, 136, 0.6));
 }
 
 .bar-down {
-  background: linear-gradient(
-    90deg,
-    var(--color-accent-red),
-    rgba(255, 51, 102, 0.6)
-  );
+  background: linear-gradient(90deg,
+      var(--color-accent-red),
+      rgba(255, 51, 102, 0.6));
 }
 
 /* Demo Controls */
@@ -240,22 +228,220 @@
   color: var(--color-accent-blue);
 }
 
+/* SHAP and Explanation Styles */
+.explanation-section {
+  background: var(--color-glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--color-glass-border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
+  margin-top: var(--spacing-xl);
+  animation: scaleIn 0.5s ease-out;
+}
+
+.explanation-subtitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-lg);
+  text-align: center;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.shap-chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-xl);
+}
+
+.shap-row {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  transition: all 0.3s ease;
+}
+
+.shap-row.top-row {
+  background: rgba(255, 193, 7, 0.05);
+  transform: scale(1.02);
+}
+
+.shap-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  text-align: right;
+}
+
+.shap-bar-container {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  height: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-full);
+  position: relative;
+  overflow: visible;
+}
+
+.shap-bar {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 1s ease-out;
+}
+
+.shap-bar.importance {
+  background: linear-gradient(90deg, var(--color-accent-blue), #60a5fa);
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.4);
+}
+
+.shap-bar.importance-top {
+  background: linear-gradient(90deg, var(--color-accent-gold), #ffdb4d);
+  box-shadow: 0 0 15px rgba(255, 193, 7, 0.6);
+}
+
+.shap-bar.pos {
+  background: linear-gradient(90deg, var(--color-accent-green), #00ff88);
+  box-shadow: 0 0 10px rgba(0, 255, 136, 0.4);
+}
+
+.shap-bar.neg {
+  background: linear-gradient(270deg, var(--color-accent-red), #ff3366);
+  box-shadow: 0 0 10px rgba(255, 51, 102, 0.4);
+}
+
+.shap-value {
+  font-size: 0.75rem;
+  font-family: monospace;
+  color: var(--color-text-secondary);
+  min-width: 45px;
+}
+
+.explanation-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-lg);
+  margin-top: var(--spacing-lg);
+}
+
+.explanation-icon {
+  color: var(--color-accent-blue);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.explanation-text {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.highlight-topic {
+  color: var(--color-accent-blue);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.highlight-keyword {
+  color: var(--color-accent-gold);
+  font-weight: 600;
+  font-style: italic;
+  background: rgba(255, 193, 7, 0.1);
+  padding: 0 4px;
+  border-radius: 4px;
+}
+
 @media (max-width: 768px) {
+  .prediction-section {
+    padding: 0 var(--spacing-sm);
+  }
+
+  .explanation-section {
+    padding: var(--spacing-lg);
+    margin-top: var(--spacing-lg);
+  }
+
+  .shap-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 8px;
+  }
+
+  .shap-label {
+    text-align: left;
+    margin-bottom: 2px;
+    font-size: 0.85rem;
+  }
+
+  .shap-bar-container {
+    height: 10px;
+  }
+
+  .explanation-text {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .prediction-section {
+    padding: 0 var(--spacing-xs);
+  }
+
   .bulbs-container {
+    grid-template-columns: 1fr;
     gap: var(--spacing-lg);
   }
 
   .bulb {
-    width: 160px;
-    height: 160px;
+    width: 120px;
+    height: 120px;
   }
 
-  .bulb svg {
-    width: 60px;
-    height: 60px;
+  .confidence-value {
+    font-size: 1.25rem;
   }
 
-  .bulb-label {
-    font-size: 1.1rem;
+  .explanation-section {
+    padding: var(--spacing-md);
+  }
+
+  .explanation-subtitle {
+    font-size: 1rem;
+    margin-bottom: var(--spacing-md);
+  }
+
+  .explanation-card {
+    padding: var(--spacing-md);
+    flex-direction: column !important;
+    align-items: center;
+    text-align: center;
+    gap: var(--spacing-xs);
+  }
+
+  .explanation-icon {
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .explanation-text {
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .shap-value {
+    font-size: 0.7rem;
+    min-width: 35px;
   }
 }
